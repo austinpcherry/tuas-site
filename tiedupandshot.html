@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TiedUpAndShot — Boudoir & Kink Photography</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --noir: #0a0a0a;
+            --ivory: #f8f5f0;
+            --crimson: #8b1e3f;
+            --steel: #4a4a4a;
+            --gold: #c9a961;
+            --gold-dim: rgba(201,169,97,0.15);
+            --warm-mid: #8c7b6b;
+            --accent: #c4a882;
+            --border: rgba(201,169,97,0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--noir);
+            color: var(--ivory);
+            overflow-x: hidden;
+        }
+
+        /* ───── NAV ───── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 48px;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-brand {
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Jost', sans-serif;
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--ivory);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: opacity 0.3s, color 0.3s;
+        }
+
+        .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+        /* ───── HERO ───── */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1412 50%, #0a0a0a 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 200px;
+            background: linear-gradient(to bottom, transparent, var(--noir));
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            animation: fadeInUp 1.2s cubic-bezier(0.16,1,0.3,1) both;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Jost', sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 24px;
+            opacity: 0.8;
+        }
+
+        .hero-title {
+            font-size: clamp(52px, 9vw, 110px);
+            font-weight: 300;
+            letter-spacing: 0.04em;
+            line-height: 0.9;
+            color: var(--ivory);
+            margin-bottom: 28px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-sub {
+            font-family: 'Jost', sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--ivory);
+            opacity: 0.5;
+            margin-bottom: 48px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            font-family: 'Jost', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            border: 1px solid var(--gold);
+            padding: 16px 40px;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        .hero-cta:hover::before { transform: scaleX(1); }
+        .hero-cta:hover { color: var(--noir); }
+        .hero-cta span { position: relative; z-index: 1; }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.4;
+            animation: bob 2s ease-in-out infinite;
+        }
+
+        .scroll-hint span {
+            font-family: 'Jost', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(6px); }
+        }
+
+        /* ───── SECTION BASE ───── */
+        section {
+            padding: 120px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-family: 'Jost', sans-serif;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 5vw, 60px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--ivory);
+            margin-bottom: 24px;
+        }
+
+        .section-title em { font-style: italic; color: var(--gold); }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin-bottom: 48px;
+            opacity: 0.5;
+        }
+
+        /* ───── GALLERY ───── */
+        #gallery { max-width: 100%; padding: 120px 48px; }
+
+        .gallery-intro {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: auto;
+            gap: 3px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            cursor: pointer;
+            background: #1a1412;
+        }
+
+        .gallery-item:first-child {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1412 0%, #231e1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(201,169,97,0.03) 20px,
+                rgba(201,169,97,0.03) 21px
+            );
+        }
+
+        .gallery-placeholder-text {
+            font-family: 'Jost', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0.3;
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,10,10,0.8) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+        }
+
+        .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+        .gallery-item-label {
+            font-family: 'Jost', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        /* ───── SERVICES ───── */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            padding: 40px 32px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover { background: rgba(201,169,97,0.04); }
+
+        .service-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--gold);
+            opacity: 0.6;
+            margin-bottom: 20px;
+            letter-spacing: 0.1em;
+        }
+
+        .service-name {
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--ivory);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .service-desc {
+            font-family: 'Jost', sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--ivory);
+            opacity: 0.6;
+        }
+
+        /* ───── ABOUT ───── */
+        .about-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image-placeholder {
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, #1a1412, #231e1a);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg, transparent, transparent 20px,
+                rgba(201,169,97,0.03) 20px, rgba(201,169,97,0.03) 21px
+            );
+        }
+
+        .about-image-placeholder span {
+            font-family: 'Jost', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0.3;
+        }
+
+        .about-body p {
+            font-family: 'Jost', sans-serif;
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--ivory);
+            opacity: 0.75;
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-num {
+            font-size: 40px;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-family: 'Jost', sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--ivory);
+            opacity: 0.5;
+            margin-top: 6px;
+        }
+
+        /* ───── FEATURED ───── */
+        #featured {
+            background: rgba(201,169,97,0.03);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            max-width: 100%;
+            padding: 100px 48px;
+        }
+
+        .featured-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .featured-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-top: 48px;
+        }
+
+        .magazine-cover {
+            width: 220px;
+            flex-shrink: 0;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, #1a1412, #2a201a);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .magazine-cover span {
+            font-family: 'Jost', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0.4;
+        }
+
+        .featured-copy {
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--ivory);
+            opacity: 0.65;
+        }
+
+        .featured-copy strong {
+            color: var(--gold);
+            font-weight: 400;
+            opacity: 1;
+        }
+
+        /* ───── FAQ ───── */
+        .faq-list { margin-top: 60px; }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            padding: 28px 0;
+        }
+
+        .faq-q {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--ivory);
+            margin-bottom: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .faq-q::after {
+            content: '+';
+            font-family: 'Jost', sans-serif;
+            font-size: 20px;
+            color: var(--gold);
+            opacity: 0.6;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.open .faq-q::after { transform: rotate(45deg); }
+
+        .faq-a {
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--ivory);
+            opacity: 0.6;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        .faq-item.open .faq-a { max-height: 200px; }
+
+        /* ───── INQUIRY FORM ───── */
+        #inquiry {
+            background: linear-gradient(135deg, #0d0b09 0%, #151210 100%);
+            border-top: 1px solid var(--border);
+            max-width: 100%;
+            padding: 120px 48px;
+        }
+
+        .inquiry-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .inquiry-intro {
+            font-style: italic;
+            font-size: 19px;
+            line-height: 1.7;
+            color: var(--warm-mid);
+            margin-bottom: 56px;
+        }
+
+        .inq-card {
+            background: rgba(255,255,255,0.025);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 52px 56px;
+            position: relative;
+        }
+
+        .inq-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 2px;
+            background: linear-gradient(135deg, rgba(196,168,130,0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .inq-block { margin-bottom: 36px; }
+
+        .inq-block:last-of-type { margin-bottom: 0; }
+
+        .inq-num {
+            font-family: 'Jost', sans-serif;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .inq-label {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--ivory);
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .inq-hint {
+            font-family: 'Jost', sans-serif;
+            font-size: 12px;
+            font-weight: 300;
+            font-style: italic;
+            color: var(--warm-mid);
+            margin-bottom: 10px;
+        }
+
+        .inq-card input[type="text"],
+        .inq-card textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 1px;
+            color: var(--ivory);
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            padding: 14px 16px;
+            outline: none;
+            transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+            resize: none;
+            -webkit-appearance: none;
+        }
+
+        .inq-card input[type="text"]::placeholder,
+        .inq-card textarea::placeholder {
+            color: rgba(140,123,107,0.4);
+            font-style: italic;
+        }
+
+        .inq-card input[type="text"]:focus,
+        .inq-card textarea:focus {
+            border-color: var(--gold);
+            background: rgba(201,169,97,0.05);
+            box-shadow: 0 0 0 3px rgba(201,169,97,0.08);
+        }
+
+        .inq-card textarea { height: 90px; }
+
+        .name-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .inq-divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 40px 0;
+        }
+
+        .inq-submit-wrap { text-align: center; margin-top: 44px; }
+
+        .inq-submit {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Jost', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            padding: 18px 64px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s;
+        }
+
+        .inq-submit::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        .inq-submit:hover::before { transform: scaleX(1); }
+        .inq-submit:hover { color: var(--noir); }
+        .inq-submit span { position: relative; z-index: 1; }
+
+        .inq-note {
+            font-family: 'Jost', sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            color: var(--warm-mid);
+            opacity: 0.6;
+            margin-top: 18px;
+        }
+
+        .thank-you {
+            display: none;
+            text-align: center;
+            padding: 24px 0;
+        }
+
+        .thank-you h2 {
+            font-size: 38px;
+            font-weight: 300;
+            color: var(--ivory);
+            margin-bottom: 14px;
+        }
+
+        .thank-you p {
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--warm-mid);
+        }
+
+        /* ───── CONTACT ───── */
+        .contact-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact-body p {
+            font-family: 'Jost', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--ivory);
+            opacity: 0.6;
+            margin-bottom: 12px;
+        }
+
+        .contact-location {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+            opacity: 0.7;
+            margin-top: 28px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-family: 'Jost', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--ivory);
+            text-decoration: none;
+            padding: 20px 28px;
+            border: 1px solid var(--border);
+            transition: border-color 0.3s, background 0.3s, color 0.3s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--gold);
+            background: var(--gold-dim);
+            color: var(--gold);
+        }
+
+        .contact-link-arrow {
+            margin-left: auto;
+            color: var(--gold);
+            opacity: 0.5;
+            font-size: 18px;
+        }
+
+        .inq-toggle {
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            font-family: 'Jost', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: transparent;
+        }
+
+        .inq-toggle.active {
+            border-color: var(--gold);
+            background: var(--gold-dim);
+            color: var(--gold);
+        }
+
+        .inq-toggle.active .contact-link-arrow { opacity: 1; }
+
+        /* ───── SOCIAL ICONS ───── */
+        .social-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+            padding-top: 4px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--border);
+            color: var(--ivory);
+            opacity: 0.55;
+            transition: border-color 0.3s, color 0.3s, opacity 0.3s, background 0.3s;
+            flex-shrink: 0;
+        }
+
+        .social-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .social-icon:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            opacity: 1;
+            background: var(--gold-dim);
+        }
+
+        /* ───── FOOTER ───── */
+        footer {
+            padding: 40px 48px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-brand {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+            opacity: 0.6;
+        }
+
+        .footer-copy {
+            font-family: 'Jost', sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            color: var(--ivory);
+            opacity: 0.3;
+        }
+
+        /* ───── ANIMATIONS ───── */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(32px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ───── RESPONSIVE ───── */
+        @media (max-width: 900px) {
+            nav { padding: 20px 24px; }
+            .nav-links { gap: 20px; }
+            section { padding: 80px 24px; }
+            #gallery { padding: 80px 24px; }
+            #featured, #inquiry, #contact { padding: 80px 24px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item:first-child, .gallery-item:nth-child(4) {
+                grid-column: span 2; aspect-ratio: 16/9;
+            }
+            .services-grid { grid-template-columns: 1fr; }
+            .about-inner { grid-template-columns: 1fr; gap: 40px; }
+            .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+            footer { flex-direction: column; gap: 12px; text-align: center; }
+            .inq-card { padding: 32px 24px; }
+            .name-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="#" class="nav-brand">TIEDUPANDSHOT</a>
+    <ul class="nav-links">
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#sessions">Sessions</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <div class="hero-eyebrow">Boudoir &amp; Kink Photography</div>
+        <h1 class="hero-title">Tied<em>Up</em><br>And<em>Shot</em></h1>
+        <div class="hero-sub">Northwest Georgia · Available for Travel</div>
+        <a href="#gallery" class="hero-cta"><span>View the Work</span></a>
+    </div>
+    <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery" style="max-width:100%; padding:120px 48px;">
+    <div class="gallery-intro reveal">
+        <div class="section-label">Portfolio</div>
+        <h2 class="section-title">The <em>Work</em></h2>
+        <div class="divider"></div>
+    </div>
+    <div class="gallery-grid">
+        <div class="gallery-item reveal">
+            <div class="gallery-placeholder"><span class="gallery-placeholder-text">Featured Image</span></div>
+            <div class="gallery-item-overlay"><span class="gallery-item-label">Boudoir</span></div>
+        </div>
+        <div class="gallery-item reveal">
+            <div class="gallery-placeholder"><span class="gallery-placeholder-text">Portfolio</span></div>
+            <div class="gallery-item-overlay"><span class="gallery-item-label">Editorial</span></div>
+        </div>
+        <div class="gallery-item reveal">
+            <div class="gallery-placeholder"><span class="gallery-placeholder-text">Portfolio</span></div>
+            <div class="gallery-item-overlay"><span class="gallery-item-label">Boudoir</span></div>
+        </div>
+        <div class="gallery-item reveal">
+            <div class="gallery-placeholder"><span class="gallery-placeholder-text">Portfolio</span></div>
+            <div class="gallery-item-overlay"><span class="gallery-item-label">Kink</span></div>
+        </div>
+        <div class="gallery-item reveal">
+            <div class="gallery-placeholder"><span class="gallery-placeholder-text">Portfolio</span></div>
+            <div class="gallery-item-overlay"><span class="gallery-item-label">Rope</span></div>
+        </div>
+        <div class="gallery-item reveal">
+            <div class="gallery-placeholder"><span class="gallery-placeholder-text">Portfolio</span></div>
+            <div class="gallery-item-overlay"><span class="gallery-item-label">Editorial</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- SESSIONS -->
+<section id="sessions">
+    <div class="reveal">
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title"><em>Sessions</em></h2>
+        <div class="divider"></div>
+    </div>
+    <div class="services-grid">
+        <div class="service-card reveal">
+            <div class="service-number">01</div>
+            <div class="service-name">Boudoir</div>
+            <p class="service-desc">Intimate, empowering sessions that center your experience. From soft and romantic to bold and unapologetic — this is yours.</p>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-number">02</div>
+            <div class="service-name">Kink &amp; Fetish</div>
+            <p class="service-desc">Artistic imagery for people who live outside vanilla. All kinks, all bodies, all identities — built on negotiation, consent, and craft.</p>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-number">03</div>
+            <div class="service-name">TFP &amp; Paid</div>
+            <p class="service-desc">Both trade-for-portfolio and paid sessions available. Every session starts with a pre-shoot conversation — no exceptions.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about-inner">
+        <div class="about-image-placeholder reveal">
+            <span>Photographer Image</span>
+        </div>
+        <div class="about-body">
+            <div class="section-label reveal">The Photographer</div>
+            <h2 class="section-title reveal">Craft meets <em>care.</em></h2>
+            <div class="divider reveal"></div>
+            <p class="reveal">I'm a rigger and photographer based in Northwest Georgia. My work lives at the intersection of technical precision and genuine human connection — every image is built on trust earned before the shutter opens.</p>
+            <p class="reveal">Whether you're stepping in front of a camera for the first time or you're a seasoned performer, the process starts the same way: a real conversation about what you want, what you don't, and what success looks like for you.</p>
+            <p class="reveal">I shoot with a Nikon Z6. I show up prepared. And I don't take images I'm not proud of.</p>
+            <div class="about-stats reveal">
+                <div>
+                    <div class="stat-num">All</div>
+                    <div class="stat-label">Bodies welcome</div>
+                </div>
+                <div>
+                    <div class="stat-num">100%</div>
+                    <div class="stat-label">Pre-negotiated</div>
+                </div>
+                <div>
+                    <div class="stat-num">Both</div>
+                    <div class="stat-label">TFP &amp; paid</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED -->
+<div id="featured" style="max-width:100%; padding:100px 48px;">
+    <div class="featured-inner">
+        <div class="reveal">
+            <div class="section-label">Press</div>
+            <h2 class="section-title">As <em>Seen In</em></h2>
+            <div class="divider"></div>
+        </div>
+        <div class="featured-grid reveal">
+            <div class="magazine-cover">
+                <span>Magazine Cover</span>
+            </div>
+            <p class="featured-copy">
+                Featured in <strong>[Magazine Name]</strong> — add your feature context here once the cover is ready to drop in. This section is built and waiting for your image.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ -->
+<section id="faq">
+    <div class="reveal">
+        <div class="section-label">Common Questions</div>
+        <h2 class="section-title"><em>FAQ</em></h2>
+        <div class="divider"></div>
+    </div>
+    <div class="faq-list">
+        <div class="faq-item reveal">
+            <div class="faq-q">Do I need experience in front of a camera?</div>
+            <div class="faq-a">Not at all. Most of my clients haven't done this before. We move at your pace, and you'll know exactly what we're doing before we do it.</div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-q">What does the pre-shoot negotiation look like?</div>
+            <div class="faq-a">We talk through what you want, what's off the table, how images will be used, and anything else that matters to you. It's a real conversation, not a checklist.</div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-q">Are you available for travel?</div>
+            <div class="faq-a">Yes. I'm based in Northwest Georgia but available for travel. Reach out and we'll figure out the logistics.</div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-q">What's the difference between TFP and a paid session?</div>
+            <div class="faq-a">TFP (trade for portfolio) means we both get usage rights — you get images, I get portfolio content. Paid sessions give you full ownership and broader control over how images are used. Both start with the same negotiation process.</div>
+        </div>
+        <div class="faq-item reveal">
+            <div class="faq-q">How do I get started?</div>
+            <div class="faq-a">Fill out the inquiry form below. I read every submission before I respond, and I'll reach out within 48 hours.</div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="contact-inner">
+        <div class="contact-body">
+            <div class="section-label reveal">Get in Touch</div>
+            <h2 class="section-title reveal">Let's <em>connect.</em></h2>
+            <div class="divider reveal"></div>
+            <p class="reveal">Every session starts with a conversation. Reach out to ask questions, discuss your vision, or see if we're a good fit.</p>
+            <p class="reveal">I don't bite unless we've negotiated that.</p>
+            <div class="contact-location reveal">Based in Northwest Georgia · Available for travel</div>
+        </div>
+        <div class="contact-links reveal">
+            <a href="mailto:contact@tiedupandshot.com" class="contact-link">
+                Email Inquiry
+                <span class="contact-link-arrow">→</span>
+            </a>
+            <button class="contact-link inq-toggle" id="inq-toggle-btn" onclick="toggleInquiry()">
+                <span id="inq-toggle-label">Start Inquiry Questionnaire</span>
+                <span class="contact-link-arrow" id="inq-toggle-arrow">↓</span>
+            </button>
+
+            <!-- SOCIAL ICONS -->
+            <div class="social-row">
+                <a href="https://fetlife.com/TiedUpandShot" target="_blank" class="social-icon" title="FetLife">
+                    <!-- FetLife: heart with horns -->
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor">
+                        <!-- Left horn -->
+                        <path d="M28 38 C20 28 10 26 8 16 C6 8 14 4 20 10 C18 4 22 0 28 4 C34 8 32 20 30 28 Z"/>
+                        <!-- Right horn -->
+                        <path d="M72 38 C80 28 90 26 92 16 C94 8 86 4 80 10 C82 4 78 0 72 4 C66 8 68 20 70 28 Z"/>
+                        <!-- Heart body -->
+                        <path d="M50 90 C50 90 12 62 12 40 C12 28 20 22 30 24 C38 26 44 32 50 40 C56 32 62 26 70 24 C80 22 88 28 88 40 C88 62 50 90 50 90 Z"/>
+                    </svg>
+                </a>
+                <a href="https://instagram.com/tiedupandshot" target="_blank" class="social-icon" title="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                </a>
+                <a href="https://facebook.com/tiedupandshot" target="_blank" class="social-icon" title="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="https://x.com/tiedupandshot" target="_blank" class="social-icon" title="X / Twitter">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- COLLAPSIBLE INQUIRY DRAWER -->
+    <div id="inq-drawer" style="overflow:hidden; max-height:0; transition: max-height 0.7s cubic-bezier(0.16,1,0.3,1); margin-top:0;">
+        <div style="padding-top: 48px;">
+            <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; line-height:1.7; color:var(--warm-mid); margin-bottom:44px;">
+                Before we talk, I want to understand you.<br>Answer honestly — this shapes everything.
+            </p>
+
+            <div class="inq-card">
+                <div id="inq-form-body">
+
+                    <!-- Contact -->
+                    <div class="inq-block">
+                        <div class="inq-num">Before We Begin</div>
+                        <div class="inq-label">Who are you, and how do I reach you?</div>
+                        <div class="name-row" style="margin-bottom:12px;">
+                            <input type="text" placeholder="First name" />
+                            <input type="text" placeholder="Last name (optional)" />
+                        </div>
+                        <input type="text" style="margin-bottom:12px;" placeholder="Email or FetLife handle" />
+                        <input type="text" placeholder="How did you find me?" />
+                    </div>
+
+                    <hr class="inq-divider">
+
+                    <!-- Q1 -->
+                    <div class="inq-block">
+                        <div class="inq-num">01</div>
+                        <div class="inq-label">What do you actually want from this shoot — not what sounds reasonable, what you <em style="color:var(--gold)">actually</em> want?</div>
+                        <div class="inq-hint">Feeling powerful. Reclaiming your body. A specific image you've carried in your head for years. Say it.</div>
+                        <textarea placeholder="Be specific. The more honest, the better I can deliver it."></textarea>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="inq-block">
+                        <div class="inq-num">02</div>
+                        <div class="inq-label">What's kept you from doing this until now?</div>
+                        <div class="inq-hint">Fear of judgment, not finding the right photographer, waiting until you felt ready — whatever the real answer is.</div>
+                        <textarea placeholder="What's been standing between you and this?"></textarea>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="inq-block">
+                        <div class="inq-num">03</div>
+                        <div class="inq-label">If this doesn't happen — if we don't work together — what do you do instead?</div>
+                        <div class="inq-hint">Do you keep waiting? Find someone else? Let the idea fade? Be honest.</div>
+                        <textarea placeholder="What's your plan B, realistically?"></textarea>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="inq-block">
+                        <div class="inq-num">04</div>
+                        <div class="inq-label">Describe how you feel looking at the final images — the ones we nail together.</div>
+                        <div class="inq-hint">Six months from now. They're on your phone or hanging in your space. What does that feel like?</div>
+                        <textarea placeholder="Put yourself there. What do you see? What do you feel?"></textarea>
+                    </div>
+
+                    <hr class="inq-divider">
+
+                    <!-- Q5 -->
+                    <div class="inq-block">
+                        <div class="inq-num">05</div>
+                        <div class="inq-label">A few practical things.</div>
+                        <div style="display:grid; gap:12px;">
+                            <input type="text" placeholder="General location / how far you can travel" />
+                            <input type="text" placeholder="Rough timeframe you're thinking (e.g. next 4–6 weeks)" />
+                            <input type="text" placeholder="Any experience with rope, boudoir, or kink photography?" />
+                        </div>
+                    </div>
+
+                    <div class="inq-submit-wrap">
+                        <button class="inq-submit" onclick="handleInquirySubmit()">
+                            <span>Send My Inquiry</span>
+                        </button>
+                        <p class="inq-note">Your answers are private. I read every one before I reply.</p>
+                    </div>
+
+                </div>
+
+                <!-- Thank you -->
+                <div class="thank-you" id="inq-thankyou">
+                    <div style="font-size:32px; margin-bottom:20px; color:var(--gold)">✦</div>
+                    <h2>Got it. Thank you.</h2>
+                    <p>I'll review your answers and reach out within 48 hours.<br>If something feels urgent, find me on FetLife as <strong style="color:var(--gold)">TiedUpAndShot</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-brand">TIEDUPANDSHOT</div>
+    <div class="footer-copy">© 2026 · tiedupandshot.com · All rights reserved</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 60);
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    reveals.forEach(el => obs.observe(el));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-q').forEach(q => {
+        q.addEventListener('click', () => {
+            const item = q.closest('.faq-item');
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        });
+    });
+
+    // Inquiry drawer toggle
+    function toggleInquiry() {
+        const drawer = document.getElementById('inq-drawer');
+        const btn = document.getElementById('inq-toggle-btn');
+        const label = document.getElementById('inq-toggle-label');
+        const arrow = document.getElementById('inq-toggle-arrow');
+        const isOpen = drawer.style.maxHeight !== '0px' && drawer.style.maxHeight !== '';
+
+        if (isOpen) {
+            drawer.style.maxHeight = '0px';
+            btn.classList.remove('active');
+            label.textContent = 'Start Inquiry Questionnaire';
+            arrow.textContent = '↓';
+        } else {
+            drawer.style.maxHeight = drawer.scrollHeight + 'px';
+            btn.classList.add('active');
+            label.textContent = 'Close Questionnaire';
+            arrow.textContent = '↑';
+            // Smooth scroll to drawer after it opens
+            setTimeout(() => {
+                drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+    }
+
+    // Inquiry form submit
+    function handleInquirySubmit() {
+        document.getElementById('inq-form-body').style.display = 'none';
+        const ty = document.getElementById('inq-thankyou');
+        ty.style.display = 'block';
+        ty.style.animation = 'fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) both';
+        // Expand drawer to fit thank-you content
+        const drawer = document.getElementById('inq-drawer');
+        drawer.style.maxHeight = drawer.scrollHeight + 'px';
+    }
+
+    // Gallery stagger
+    document.querySelectorAll('.gallery-item').forEach((item, i) => {
+        item.style.transitionDelay = `${i * 60}ms`;
+    });
+</script>
+</body>
+</html>
